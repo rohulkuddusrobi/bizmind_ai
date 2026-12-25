@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Document status** | Planned design — no database exists yet; the frontend preview runs on an in-browser mock layer |
-| **Target engine** | Oracle Database 19c or later (written for 19c compatibility; 23ai compatible) |
+| **Target engine** | Oracle Database 26ai Free locally; Oracle Autonomous Database in production (SQL remains intentionally compatible with the 19c baseline where practical) |
 | **Last updated** | 2026-12-26 |
 | **Companion documents** | [`DATA_MODELS.md`](./DATA_MODELS.md) (TypeScript/JSON models) · [`API_CONTRACT.md`](./API_CONTRACT.md) (transport shapes) |
 
@@ -738,7 +738,7 @@ The application sets `updated_at` as well; the trigger guarantees it even for ad
 | **Character set** | `AL32UTF8` — required for Bangla text in assistant messages, product names and notes |
 | **Timezone** | Store `TIMESTAMP WITH TIME ZONE` in UTC. Calendar dates (`sale_date`, `expense_date`) are the local business date |
 | **Backups** | Daily full + archived redo logs (or equivalent managed Oracle backup). Recovery point objective ≤ 15 minutes once real customers are on board |
-| **Migrations** | Django migrations own the schema in development; the DDL here is the reference model and can be produced as a bootstrap script for a managed Oracle instance. Review generated migrations against this document before applying |
+| **Migrations** | Django models and migrations are authoritative. This document describes the approved migration state; Oracle-specific objects require reviewed, reversible custom migration SQL. No bootstrap SQL is an alternative schema authority |
 | **Audit log (future)** | A separate append-only `audit_logs` table (`id`, `business_id`, `user_id`, `action`, `entity_type`, `entity_id`, `changes CLOB`, `created_at`) is planned for M8 to record sensitive changes (settings, roles, refunds, imports) |
 
 ---
